@@ -1,4 +1,4 @@
-# Lesson 3 Homework: Jira, A Day in My Shoes
+i# Lesson 3 Homework: Jira, A Day in My Shoes
 
 ## Space Information
 * **Space Name:** SEIR-Saga_RosBailey
