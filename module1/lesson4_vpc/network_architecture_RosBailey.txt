@@ -3,7 +3,7 @@ Network Architecture - Ros Bailey
 Region: us-east-1
 Availability Zones: us-east-1a, us-east-1b and us-east-1c
 
-Name: balerica-voc
+Name: balerica-vpc
 CIDR: 10.195.0.0/16
 
 Public Subnet
