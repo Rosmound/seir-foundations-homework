@@ -21,7 +21,7 @@ Student: rosbailey1 · Time zone: GMT (Europe/London)
 
 ## 10.5 The 21 runs
 
-Fill in each row right after the run. The CIDRs below start at my Week 7 CIDR (10.195.0.0/16) and go up by one in the second octet each run.
+The CIDRs below start at my Week 7 CIDR (10.195.0.0/16) and go up by one in the second octet each run.
 
 | Run | Date (local) | Terraform resource | `Name` tag | VPC CIDR | Plan file | Plan says | Destroyed? | Screenshot |
 |---|---|---|---|---|---|---|---|---|
@@ -32,6 +32,22 @@ Fill in each row right after the run. The CIDRs below start at my Week 7 CIDR (1
 | 05 | 2026-12-15 | `aws_vpc.run05` | run05 | 10.199.0.0/16 | `tfplan-1797374294.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run05/run05_resource_map.jpg` |
 | 06 | 2026-12-15 | `aws_vpc.run06` | run06 | 10.200.0.0/16 | `tfplan-1797375485.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run06/run06_resource_map.jpg` |
 | 07 | 2026-12-15 | `aws_vpc.run07` | run07 | 10.201.0.0/16 | `tfplan-1797377531.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run07/run07_resource_map.jpg` |
+| 08 | 2026-12-16 | `aws_vpc.run08` | run08 | 10.202.0.0/16 | `tfplan-1797461676.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run08/run08_resource_map.jpg` |
+| 09 | 2026-12-16 | `aws_vpc.run09` | run09 | 10.203.0.0/16 | `tfplan-1797463015.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run09/run09_resource_map.jpg` |
+| 10 | 2026-12-17 | `aws_vpc.run10` | run10 | 10.204.0.0/16 | `tfplan-1797528914.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run10/run10_resource_map.jpg` |
+| 11 | 2026-12-17 | `aws_vpc.run11` | run11 | 10.205.0.0/16 | `tfplan-1797531357.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run11/run11_resource_map.jpg` |
+| 12 | 2026-12-17 | `aws_vpc.run12` | run12 | 10.206.0.0/16 | `tfplan-1797534692.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run12/run12_resource_map.jpg` |
+| 13 | 2026-12-17 | `aws_vpc.run13` | run13 | 10.207.0.0/16 | `tfplan-1797549977.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run13/run13_resource_map.jpg` |
+| 14 | 2026-12-17 | `aws_vpc.run14` | run14 | 10.208.0.0/16 | `tfplan-1797550487.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run14/run14_resource_map.jpg` |
+| 15 | 2026-12-17 | `aws_vpc.run15` | run15 | 10.209.0.0/16 | `tfplan-1797551794.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run15/run15_resource_map.jpg` |
+| 16 | 2026-12-18 | `aws_vpc.run16` | run16 | 10.210.0.0/16 | `tfplan-1797556880.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run16/run16_resource_map.jpg` |
+| 17 | 2026-12-18 | `aws_vpc.run17` | run17 | 10.211.0.0/16 | `tfplan-1797560040.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run17/run17_resource_map.jpg` |
+| 18 | 2026-12-18 | `aws_vpc.run18` | run18 | 10.212.0.0/16 | `tfplan-1797560553.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run18/run18_resource_map.jpg` |
+| 19 | 2026-12-18 | `aws_vpc.run19` | run19 | 10.213.0.0/16 | `tfplan-1797560970.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run19/run19_resource_map.jpg` |
+| 20 | 2026-12-18 | `aws_vpc.run20` | run20 | 10.214.0.0/16 | `tfplan-1797569828.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run20/run20_resource_map.jpg` |
+| 21 | 2026-12-18 | `aws_vpc.run21` | run21 | 10.215.0.0/16 | `tfplan-1797568353.txt` | 18 to add, 0 to change, 0 to destroy | Yes, 18 destroyed | `runs/run21/run21_resource_map.jpg` |
+
+Max 7 runs per day (by plan timestamp, GMT): Dec 15 = 7 (runs 01-07), Dec 16 = 2 (runs 08-09), Dec 17 = 6 (runs 10-15), Dec 18 = 6 (runs 16-21). Run 21 was planned before run 20 because run 20 was redone for a missing screenshot clock.
 
 ## 12. Evidence table
 
@@ -53,8 +69,8 @@ Fill in each row right after the run. The CIDRs below start at my Week 7 CIDR (1
 | Class 5 lab: network destroyed with a reviewed plan | `screenshots/tf_destroy.jpg` | No (retake with plan line) |
 | Class 5 lab evidence table (Section 8.6) | in this README | Yes |
 | Notes: Remote state and the network | `lesson4a_notes.md` | No |
-| 21 deployments: resource map + plan text for each run | `runs/run01/` ... `runs/run21/` | No |
-| 21 deployments evidence table (Section 10.5) | in this README | No |
+| 21 deployments: resource map + plan text for each run | `runs/run01/` ... `runs/run21/` | Yes |
+| 21 deployments evidence table (Section 10.5) | in this README | Yes |
 | Notes: 21 runs | `lesson4a_notes.md` | No |
 | Terraform interview quiz (12 questions) | `terraform_interview_YourNameHere.txt` | No |
 | **BAM_8.1**: my own VPC built, checked, and destroyed | `screenshots/BAM_8.1.jpg` | Yes |
