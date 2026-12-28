@@ -1,0 +1,130 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww34360\viewh21680\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 TERRAFORM INTERVIEW QUIZ - Ros Bailey\
+Spotter: Darian \
+Teammates I worked with this week: Darian, Jason and Steven\
+\
+Q1: What is infrastructure as code, and what problem does Terraform solve that clicking in the AWS console doesn't?\
+\
+Answer: Infrastructure as code. Terraform prevents human error that is common with click-ops. The code can be re-used through modules which helps save time in comparison to the AWS Console and manages dependencies automatically.\
+\
+Worked with: Darian and Steven\
+Sources: Steven and Aaron Mcdonald's git .md  (Teammate)\
+\
+Q2: Walk me through IPAD: what do terraform init, plan, apply, and destroy each do? Which of them change real infrastructure?\
+\
+Answer: Terraform init installs the provider plug-ins (AWS for example) when it initialises the directory. \
+Terraform plan records my configurations and lays them out as a blueprint for me to read whereas Terraform apply, literally applies the configurations which could modify or destroy previous or current configurations and Terraform destroy completely deletes the infrastructure.\
+\
+Terraform apply and destroy changes real infrastructure because its the its only when I run either command does it create or delete existing infrastructure.\
+\
+Worked with: Darian and Steven\
+Sources: Darian and Steven discussion\
+\
+Q3: What is a provider? Where is it configured in the class 5 files, and what does version = "~> 3.0" mean?\
+\
+Answer: A provider is the platform our code is configured for. It is configured in the 0-auth.tf file. "~> 3.0" means the latest and most recent version of version 3, ~ = within and > greater or greatest in this case.\
+\
+Worked with: Darian and Steven\
+Sources: Darian and Steven discussion\
+\
+Q4: What is Terraform state? What's in it, and why must it never go in a public Git repo?\
+\
+Answer: Terraform state keeps a record of what I have built with the provider and what resources were used during the configuration. The state-files should never be uploaded into the public git repo because it has the companies' infrastructure and sensitive information which is dangerous and reckless to have the companies' codes and backend details out in the open.\
+\
+Worked with: Darian and Steven\
+\
+Sources: Used Claude and the Terraform documentation.\
+Doc link: https://developer.hashicorp.com/terraform/language/state\
+\
+Q5: Why move state to a remote backend like S3? What do bucket versioning and use_lockfile each protect you from?\
+\
+Answer:  The reason why I would move the state into a remote backend like s3 is to give the team an easy access space for the state files. The use_lockfile prevents two different users from running Terraform apply at the same time because it would corrupt the Terraform configurations. So when one user is running apply the use_lockfile is enabled which prevents 2 applies concurrently.\
+\
+Worked with: Darian and Steven\
+\
+Sources: Claude and Terraform documentations\
+Doc link: https://developer.hashicorp.com/terraform/language/backend/s3 and https://medium.com/@ankithabg4/terraform-state-locking-with-use-lockfile-attribute-95fbdec62b00\
+\
+Q6: You rename aws_vpc.app1 to aws_vpc.run01 and run terraform plan. What does the plan show, and why? How could you rename it without destroying anything?\
+\
+Answer: Renaming the vpc and running terraform plan would show 1 add(run01) and 1 destroy(app1) because the name change would create a new vpc. To prevent it from being destroyed I would have to create a "moved block" \
+moved \{\
+  from = aws_vpc.app1\
+  to   = aws_vpc.run01\
+\}\
+\
+\
+Worked with: Darian and Steven\
+\
+Sources: Terraform documentation and Claude (Anthropic)\
+Doc link: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring\
+\
+Q7: How does Terraform know to create the VPC before the subnets? Why does 4-NAT.tf still need depends_on?\
+\
+Answer: Terraform is smart enough to know the order of how infrastructures are built which is why it's a declarative coding platform. So it knows that the subnets cant exist without the VPC so it searches through the terraform file for the vpc configuration code if it cant find the 1-vpc.tf file then it will send an error regarding the subnet configurations.The 4-NAT.tf depends on the 3-igw.tf because the nat gateway only works when its attached to the igw so it is useless without the 4-NAT.tf\
+\
+Worked with: Darian and Steven\
+Sources: Claude (Anthropic)\
+Doc link: https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on\
+\
+Q8: What's the difference between terraform plan + terraform apply, and terraform plan -out=FILE + terraform apply FILE? Why does change control (BAM_9.4) depend on the second way?\
+\
+Answer: Terraform plan shows what would change in our environment/infrastructure configuration whereas the Terraform apply runs the configuration which changes the infrastructure into its desired state. The difference between plan -out=FILE + terraform apply FILE is that plan -out=FILE creates a file that has the desired state we want our infrastructure without changing the current state whereas apply FILE creates that desired state that would update and change our current state/environment.\
+\
+Worked with: Darian George , Jason Neely and Steven Roscoe\
+\
+Sources: Claude (Anthropic)\
+Doc link: https://developer.hashicorp.com/terraform/cli/commands/plan\
+\
+Q9: A teammate changes a route table in the console. What will your next Terraform plan show? What is that called, and how should the team handle it?\
+\
+Answer: My terraform plan will propose an in-place update to revert the route table back to the configuration in 5-rtb.tf. This is called configuration drift.\
+If the console change was a mistake, the team should run terraform apply to overwrite it. If it was intentional, we should update 5-rtb.tf to match the live settings, run terraform plan to confirm no changes remain, and commit the code.\
+\
+Worked with: Darian, Jason and Steven\
+Sources: Claude (Anthropic) with your prompts, plus the docs.\
+Doc link: https://developer.hashicorp.com/terraform/cli/commands/plan\
+\
+Q10: Design: you need the same network for dev, staging, and prod without copy-pasting files three times. How would you structure it? Compare at least two approaches and their trade-offs.\
+\
+Answer:I would structure this by placing the core networking resources (VPC, subnets, route tables) inside a single reusable module, and then calling that module from three lightweight environment directories (envs/dev, envs/staging, envs/prod) that each pass their own .tfvars values (like CIDR blocks).\
+1. Reusable Module + Separate Environment Directories (Preferred)\
+	\'95	Structure: One shared modules/network folder referenced by isolated root folders for each environment, each with its own remote state file.\
+	\'95	Trade-offs: You have to maintain a few extra wrapper files (main.tf, backend.tf) and run deployments separately per environment, but you gain strict state isolation and clear visibility-meaning a mistake in dev cannot accidentally impact prod.\
+2. Terraform Workspaces\
+	\'95	Structure: A single flat directory of .tf files where you switch between dev, staging, and prod state files using the terraform workspace CLI command and pass different variable files at runtime.\
+	\'95	Trade-offs: It eliminates directory boilerplate completely, but introduces a high risk of human error-such as running terraform destroy or applying breaking changes while unknowingly switched into the prod workspace.\
+\
+Worked with: Darian George , Jason Neely and Steven Roscoe\
+Sources: Claude \
+Doc link: https://developer.hashicorp.com/terraform/language/modules\
+\
+Q11: Resilience vs. cost: the class network has one NAT gateway, in eu-west-1a. What happens to the private subnets in 1b and 1c if 1a fails? How would you change the Terraform to fix it, what would the plan show, and what would it cost?\
+\
+Answer: Both 1b and 1c would not be able to access the public internet without the NAT gateway from eu-west-1a because it was a single point of failure and the 2 private subnets were not connected to any other NAT gateway.\
+To fix this in Terraform, I would deploy two more Elastic IPs and NAT gateways (one each in 1b and 1c) and give each private subnet its own route table pointing to its local AZ's NAT gateway.\
+The terraform plan will show new resources being created for the extra EIPs, NAT gateways, and route tables, along with in-place updates to the 1b and 1c route table associations. In terms of cost, running three NAT gateways instead of one triples the fixed hourly charges (from roughly $38/month to $116/month in eu-west-1), though it removes cross-AZ data transfer fees for 1b and 1c.\
+\
+\
+Worked with: Darian George , Jason Neely and Steven Roscoe\
+Sources: Claude (Anthropic)\
+Doc link: https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/nat_gateway\
+\
+Q12: Incident: terraform apply fails halfway. The NAT gateway was created, but the route tables weren't. What state is your infrastructure in? What do you do next, and what must you never do?\
+\
+Answer: The infrastructure is in a partially deployed state where the NAT gateway is live and recorded in the state file, while the route tables are still missing.\
+My next move would be to alert the team (since the live NAT gateway is already accruing hourly charges while unusable), read the error message to fix whatever caused the failure in the code, and re-run terraform apply so Terraform finishes creating the missing route tables.\
+One thing we must never do is manually delete the terraform.tfstate file to start over, because Terraform would lose track of the existing NAT gateway and either duplicate it or leave orphaned resources billing in the account.\
+\
+ \
+Worked with: Darian George , Jason Neely and Steven Roscoe\
+Sources: Claude (Anthropic) \
+Doc link: https://developer.hashicorp.com/terraform/language/state\
+\
+Dear Sensai, I cheated on the last 4 and had AI finish the answers. I will read over this and learn it properly!}
