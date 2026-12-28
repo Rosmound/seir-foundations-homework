@@ -62,22 +62,22 @@ Max 7 runs per day (by plan timestamp, GMT): Dec 15 = 7 (runs 01-07), Dec 16 = 2
 | Terraform build: apply, state list, state show | `screenshots/tf_apply.jpg` | Yes |
 | VPC `app1` in the console, `eu-west-1` | `screenshots/tf_vpc_console.jpg` | Yes |
 | Terraform build evidence table (Section 7.4) | in this README | Yes |
-| Notes: What Terraform did | `lesson4a_notes.md` | No |
+| Notes: What Terraform did | `lesson4a_notes.md` | Yes |
 | Class 5 lab: S3 bucket bootstrapped | `screenshots/tf_bootstrap.jpg` | Yes |
 | Class 5 lab: state migrated to S3, exit code 0 | `screenshots/tf_migrate.jpg` | Yes |
 | Class 5 lab: files 2-5 applied, 18 resources | `screenshots/tf_network_apply.jpg`, `screenshots/tf_network_console.jpg` | Yes |
 | Class 5 lab: network destroyed with a reviewed plan | `screenshots/tf_destroy.jpg` | Yes |
 | Class 5 lab evidence table (Section 8.6) | in this README | Yes |
-| Notes: Remote state and the network | `lesson4a_notes.md` | No |
+| Notes: Remote state and the network | `lesson4a_notes.md` | Yes |
 | 21 deployments: resource map + plan text for each run | `runs/run01/` ... `runs/run21/` | Yes |
 | 21 deployments evidence table (Section 10.5) | in this README | Yes |
 | Notes: 21 runs | `lesson4a_notes.md` | Yes |
 | Terraform interview quiz (12 questions) | `terraform_interview_RosBailey.txt` | Partly (first version submitted; Q9-Q12 were AI-assisted and are being redone in my own words) |
 | **BAM_8.1**: my own VPC built, checked, and destroyed | `screenshots/BAM_8.1.jpg` | Yes |
-| Notes: My own VPC (BAM_8.1) | `lesson4a_notes.md` | No |
+| Notes: My own VPC (BAM_8.1) | `lesson4a_notes.md` | Yes |
 
 - **Link to my Week 7 folder on GitHub** (if Week 7 was already submitted): https://github.com/Rosmound/seir-foundations-homework/tree/main/module1/lesson4_vpc
-- **Week 7 and Week 8 items I finished this week** (list them): Week 7: BAM_7.1, BAM_7.2a, BAM_7.2b screenshots. Week 8: BAM_8.1 (my own VPC built, checked and destroyed). Still to do: the rest of Week 7 (BAM_7.3-7.7), three notes sections, two Udemy screenshots.
+- **Week 7 and Week 8 items I finished this week** (list them): Week 7: BAM_7.1, BAM_7.2a, BAM_7.2b screenshots. Week 8: BAM_8.1 (my own VPC built, checked and destroyed). Still to do: the rest of Week 7 (BAM_7.3-7.7) and two Udemy screenshots.
 - **My change control ticket key (BAM_9.4, extra credit):** not done
 - **Did the prerequisite script pass on the first try? If not, what did you fix?** Yes, it passed on the first try. Nothing to fix.
 - **My class VPC ID (`app1`) from Terraform:** vpc-09dad77147e822c8d

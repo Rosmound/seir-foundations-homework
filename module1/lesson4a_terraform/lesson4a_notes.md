@@ -3,12 +3,13 @@
 (Write every answer in your own words. The prompts below come from the homework. Delete each prompt once you have answered it.)
 
 ## What Terraform did
-Write at least 5 sentences covering:
-- What `terraform init` downloaded (AWS provider 3.76.1), and why it needed to.
-- What `terraform plan` told you before anything changed (it said 1 to add).
-- What `aws_vpc.app1` means: the type, the name, and how Terraform uses them.
-- Where your state lived when you built it, and why you must not delete it.
-- Anything that went wrong (screenshot blur, missing clock, wrong file) and how you fixed it.
+Terraform init downloaded the AWS provider plugin that Terraform uses to communicate with AWS, at the version my 0-Auth.tf allows, and created the lock file that pins that version.
+
+Terraform plan showed the desired environment I configured in my .tf files. It showed 1 resource that was going to be added (the VPC), and nothing in AWS had changed yet.
+
+When I ran terraform apply it created the configured environment that was shown in the terraform plan output. It finished with "Apply complete! Resources: 1 added, 0 changed, 0 destroyed."
+
+Afterwards I opened the VPC in the AWS console in eu-west-1 (Ireland). It showed vpc-09dad77147e822c8d named app1, state Available, with CIDR 10.32.0.0/16. The tags Name, Owner, Service and Planet matched what I had written in my Terraform file, which is how I knew this VPC was the one Terraform built.
 
 ### Mistakes I made
 - Changing a file but forgetting to save it, so Terraform still saw the old VPC name (the error pointed at line 2 of `1-vpc.tf`).
@@ -25,12 +26,15 @@ Write at least 5 sentences covering:
 - `terraform destroy` deletes everything Terraform built, so nothing keeps costing money.
 
 ## Remote state and the network
-Write at least 5 sentences covering:
-- Why the S3 bucket is built by a separate project (`bootstrap_state/`) instead of in `class_5/`.
-- What `terraform init -migrate-state` moved, from where to where, and how `head-object` and exit code 0 proved it.
-- Internet Gateway vs NAT gateway, and why the public and private route tables point at different ones.
-- With one NAT gateway in 1a, what happens to the private subnets in 1b and 1c if 1a goes down?
-- Why you destroyed the network at the end, and what you kept (the S3 bucket and `bootstrap_state/`) and why.
+I built the S3 bucket in a separate `bootstrap_state/` folder to solve the chicken-and-egg problem: Terraform needs the bucket to already exist before it can store a state file in it. Separating them also protects the state during cleanup: when I run `terraform destroy` inside `class_5/`, Terraform tears down the lab environment without trying to delete the S3 bucket that is holding its state file.
+
+`terraform init -migrate-state` transferred the state from the local `terraform.tfstate` file on my machine to the remote S3 bucket, under the key `class5/terraform.tfstate`. `head-object` checked the state file's metadata inside the S3 bucket, and exit code `0` confirmed the command succeeded without a "not found" error, which proves the file is there.
+
+The internet gateway lets the subnets send outbound traffic to, and receive inbound traffic from, the public internet, with the route table playing its part as well. The NAT gateway lets the private subnets send outbound traffic to the public internet without exposing their resources and servers to it. The public and private route tables point at different gateways because the private subnets hold resources that should stay private, while the public subnet needs to communicate with the public internet.
+
+With one NAT gateway in 1a, if 1a goes down the private subnets in 1b and 1c lose outbound access to the public internet, because that one NAT was what they both relied on. One NAT gateway is a single point of failure.
+
+I destroyed the network resources at the end to stop the hourly NAT billing, while keeping the S3 bucket and `bootstrap_state/` because storage costs practically nothing and lets me reuse the remote backend later.
 
 ## My own VPC (BAM_8.1)
 - VPC ID `vpc-00f1750fe37066fcb`, CIDR `10.195.0.0/16`.
