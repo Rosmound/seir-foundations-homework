@@ -4,8 +4,8 @@ Student: rosbailey1 · Time zone: GMT (Europe/London)
 
 ## Week 7
 
-- **Link to my Week 7 folder on GitHub:** (paste the link here, or write "finished this week")
-- Week 7 items added or fixed since: (list them, or write "none")
+- **Link to my Week 7 folder on GitHub:** https://github.com/Rosmound/seir-foundations-homework/tree/main/module1/lesson4_vpc
+- Week 7 items added since: BAM_7.1, BAM_7.2a and BAM_7.2b screenshots (`lesson4_vpc/screenshots/`). The rest of the Week 7 catch-up is not finished yet.
 
 ## 7.4 Terraform build evidence
 
@@ -53,25 +53,33 @@ Max 7 runs per day (by plan timestamp, GMT): Dec 15 = 7 (runs 01-07), Dec 16 = 2
 
 | Item | File | Done? |
 |---|---|---|
-| Maarek SAA, Section 12 (Amazon S3 Introduction) quiz completed | `screenshots/Maarek_Section12_quiz.jpg` | No |
-| Maarek SAA, Section 13 (Advanced Amazon S3) quiz completed | `screenshots/Maarek_Section13_quiz.jpg` | No |
+| Maarek SAA, Section 12 (Amazon S3 Introduction) quiz completed | `screenshots/Maarek_Section12_quiz.jpg` | Yes |
+| Maarek SAA, Section 13 (Advanced Amazon S3) quiz completed | `screenshots/Maarek_Section13_quiz.jpg` | Yes |
 | Udemy, Terraform certification course, Sections 3-4 | `screenshots/Udemy_TFCert_Sections3-4.jpg` | No |
 | Udemy, AWS Terraform course, Section 2 (videos 10-16) and Section 3 | `screenshots/Udemy_AWSTF_Sections2-3.jpg` | No |
-| Week 7, everything, including BAM_7.1-7.7 | `../lesson4_vpc/` | No |
-| Terraform prerequisite check, every check passing | `screenshots/tf_prereq_check.jpg` | No (retake with clock) |
+| Week 7, everything, including BAM_7.1-7.7 | `../lesson4_vpc/` | Partly (BAM_7.1 and BAM_7.2 added; the rest still to do) |
+| Terraform prerequisite check, every check passing | `screenshots/tf_prereq_check.jpg` | Yes |
 | Terraform build: apply, state list, state show | `screenshots/tf_apply.jpg` | Yes |
 | VPC `app1` in the console, `eu-west-1` | `screenshots/tf_vpc_console.jpg` | Yes |
 | Terraform build evidence table (Section 7.4) | in this README | Yes |
 | Notes: What Terraform did | `lesson4a_notes.md` | No |
-| Class 5 lab: S3 bucket bootstrapped | `screenshots/tf_bootstrap.jpg` | No (finish blur) |
+| Class 5 lab: S3 bucket bootstrapped | `screenshots/tf_bootstrap.jpg` | Yes |
 | Class 5 lab: state migrated to S3, exit code 0 | `screenshots/tf_migrate.jpg` | Yes |
 | Class 5 lab: files 2-5 applied, 18 resources | `screenshots/tf_network_apply.jpg`, `screenshots/tf_network_console.jpg` | Yes |
-| Class 5 lab: network destroyed with a reviewed plan | `screenshots/tf_destroy.jpg` | No (retake with plan line) |
+| Class 5 lab: network destroyed with a reviewed plan | `screenshots/tf_destroy.jpg` | Yes |
 | Class 5 lab evidence table (Section 8.6) | in this README | Yes |
 | Notes: Remote state and the network | `lesson4a_notes.md` | No |
 | 21 deployments: resource map + plan text for each run | `runs/run01/` ... `runs/run21/` | Yes |
 | 21 deployments evidence table (Section 10.5) | in this README | Yes |
-| Notes: 21 runs | `lesson4a_notes.md` | No |
-| Terraform interview quiz (12 questions) | `terraform_interview_YourNameHere.txt` | No |
+| Notes: 21 runs | `lesson4a_notes.md` | Yes |
+| Terraform interview quiz (12 questions) | `terraform_interview_RosBailey.txt` | Partly (first version submitted; Q9-Q12 were AI-assisted and are being redone in my own words) |
 | **BAM_8.1**: my own VPC built, checked, and destroyed | `screenshots/BAM_8.1.jpg` | Yes |
 | Notes: My own VPC (BAM_8.1) | `lesson4a_notes.md` | No |
+
+- **Link to my Week 7 folder on GitHub** (if Week 7 was already submitted): https://github.com/Rosmound/seir-foundations-homework/tree/main/module1/lesson4_vpc
+- **Week 7 and Week 8 items I finished this week** (list them): Week 7: BAM_7.1, BAM_7.2a, BAM_7.2b screenshots. Week 8: BAM_8.1 (my own VPC built, checked and destroyed). Still to do: the rest of Week 7 (BAM_7.3-7.7), three notes sections, two Udemy screenshots.
+- **My change control ticket key (BAM_9.4, extra credit):** not done
+- **Did the prerequisite script pass on the first try? If not, what did you fix?** Yes, it passed on the first try. Nothing to fix.
+- **My class VPC ID (`app1`) from Terraform:** vpc-09dad77147e822c8d
+- **Confirmation that the class network (and its NAT gateway) is destroyed, and my S3 state bucket is kept:** Yes. The class network and its NAT gateway are destroyed, and my S3 state bucket is kept.
+- **My practice VPC's CIDR (BAM_8.1), and confirmation that it's destroyed:** 10.195.0.0/16, destroyed (vpc-00f1750fe37066fcb)
