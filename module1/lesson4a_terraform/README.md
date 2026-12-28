@@ -56,7 +56,7 @@ Max 7 runs per day (by plan timestamp, GMT): Dec 15 = 7 (runs 01-07), Dec 16 = 2
 | Maarek SAA, Section 12 (Amazon S3 Introduction) quiz completed | `screenshots/Maarek_Section12_quiz.jpg` | Yes |
 | Maarek SAA, Section 13 (Advanced Amazon S3) quiz completed | `screenshots/Maarek_Section13_quiz.jpg` | Yes |
 | Udemy, Terraform certification course, Sections 3-4 | `screenshots/Udemy_TFCert_Section3_ticks.jpg` and `screenshots/Udemy_TFCert_Section4_ticks.jpg` (one per section, because both did not fit on one screen) | Yes |
-| Udemy, AWS Terraform course, Section 2 (videos 10-16) and Section 3 | `screenshots/Udemy_AWSTF_Sections2-3.jpg` | No |
+| Udemy, AWS Terraform course, Section 2 (videos 10-16) and Section 3 | `screenshots/Udemy_AWSTF_Sections2-3.jpg` | Yes |
 | Week 7, everything, including BAM_7.1-7.7 | `../lesson4_vpc/` | Partly (BAM_7.1, 7.2, 7.3 and 7.7 done; BAM_7.4, 7.5 and 7.6 still to do) |
 | Terraform prerequisite check, every check passing | `screenshots/tf_prereq_check.jpg` | Yes |
 | Terraform build: apply, state list, state show | `screenshots/tf_apply.jpg` | Yes |
@@ -72,12 +72,12 @@ Max 7 runs per day (by plan timestamp, GMT): Dec 15 = 7 (runs 01-07), Dec 16 = 2
 | 21 deployments: resource map + plan text for each run | `runs/run01/` ... `runs/run21/` | Yes |
 | 21 deployments evidence table (Section 10.5) | in this README | Yes |
 | Notes: 21 runs | `lesson4a_notes.md` | Yes |
-| Terraform interview quiz (12 questions) | `terraform_interview_RosBailey.txt` | Partly (first version submitted; Q9-Q12 were AI-assisted and are being redone in my own words) |
+| Terraform interview quiz (12 questions) | `terraform_interview_RosBailey.txt` | Yes (corrected version; the first version had AI help on Q9-Q12 and I redid it) |
 | **BAM_8.1**: my own VPC built, checked, and destroyed | `screenshots/BAM_8.1.jpg` | Yes |
 | Notes: My own VPC (BAM_8.1) | `lesson4a_notes.md` | Yes |
 
 - **Link to my Week 7 folder on GitHub** (if Week 7 was already submitted): https://github.com/Rosmound/seir-foundations-homework/tree/main/module1/lesson4_vpc
-- **Week 7 and Week 8 items I finished this week** (list them): Week 7: BAM_7.1, BAM_7.2a, BAM_7.2b, BAM_7.3a, BAM_7.3b and BAM_7.7 screenshots. Week 8: BAM_8.1 (my own VPC built, checked and destroyed). Still to do: BAM_7.4, BAM_7.5 and BAM_7.6, and the AWS Terraform Udemy screenshot.
+- **Week 7 and Week 8 items I finished this week** (list them): Week 7: BAM_7.1, BAM_7.2a, BAM_7.2b, BAM_7.3a, BAM_7.3b and BAM_7.7 screenshots. Week 8: BAM_8.1 (my own VPC built, checked and destroyed). Still to do: BAM_7.4, BAM_7.5 and BAM_7.6.
 - **My change control ticket key (BAM_9.4, extra credit):** not done
 - **Did the prerequisite script pass on the first try? If not, what did you fix?** Yes, it passed on the first try. Nothing to fix.
 - **My class VPC ID (`app1`) from Terraform:** vpc-09dad77147e822c8d
